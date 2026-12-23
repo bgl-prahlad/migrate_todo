@@ -1,0 +1,39 @@
+# Python / packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.vscode/
+
+# Secrets, tokens, and environment files
+.env
+.env.*
+tokens/
+*secret*
+*credentials*
+*token_cache*
+*.pem
+*.key
+
+# Local backups, exports, plans, state databases, and generated reports
+backups/
+exports/
+reports/
+plans/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Block arbitrary JSON files outside synthetic test fixtures
+*.json
+!tests/fixtures/*.json

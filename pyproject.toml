@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "migrate-todo"
+version = "0.1.0"
+description = "Local, privacy-first CLI to back up and migrate Microsoft To Do tasks to Google Tasks."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27.0",
+    "keyring>=25.0.0",
+    "msal>=1.28.0",
+    "pydantic>=2.7.0",
+    "typer>=0.12.0",
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "hypothesis>=6.100.0",
+    "mypy>=1.10.0",
+    "pytest>=8.0.0",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+migrate = "migrate_todo.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/migrate_todo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: opt-in live tests (disabled by default)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S107", "S311"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["migrate_todo"]
+
+[[tool.mypy.overrides]]
+module = ["msal"]
+ignore_missing_imports = true

@@ -1,0 +1,240 @@
+{
+  "me": {
+    "id": "synthetic-user-001",
+    "displayName": "Synthetic User",
+    "userPrincipalName": "synthetic.user@example.test"
+  },
+  "lists": [
+    {
+      "@odata.type": "#microsoft.graph.todoTaskList",
+      "id": "list-default",
+      "displayName": "Tasks",
+      "isOwner": true,
+      "isShared": false,
+      "wellknownListName": "defaultList",
+      "syntheticExtraListField": "keep-me"
+    },
+    {
+      "@odata.type": "#microsoft.graph.todoTaskList",
+      "id": "list-context-home",
+      "displayName": "@Home",
+      "isOwner": true,
+      "isShared": false,
+      "wellknownListName": "none"
+    },
+    {
+      "@odata.type": "#microsoft.graph.todoTaskList",
+      "id": "list-empty",
+      "displayName": "@Someday-Empty",
+      "isOwner": true,
+      "isShared": false,
+      "wellknownListName": "none"
+    },
+    {
+      "@odata.type": "#microsoft.graph.todoTaskList",
+      "id": "list-flagged",
+      "displayName": "Flagged Emails",
+      "isOwner": true,
+      "isShared": false,
+      "wellknownListName": "flaggedEmails"
+    },
+    {
+      "@odata.type": "#microsoft.graph.todoTaskList",
+      "id": "list-shared",
+      "displayName": "@Shared-Errands",
+      "isOwner": false,
+      "isShared": true,
+      "wellknownListName": "none"
+    }
+  ],
+  "tasks": {
+    "list-default": [
+      {
+        "id": "task-unicode",
+        "title": "Pay utility bill 🧾 — مرحبا नमस्ते",
+        "status": "notStarted",
+        "importance": "high",
+        "categories": ["Finance", "Urgent"],
+        "body": {
+          "contentType": "html",
+          "content": "<p>Check <b>statement</b> at <a href=\"https://example.test/bill\">Portal</a></p><ul><li>Electricity</li><li>Water</li></ul><script>alert('x')</script>"
+        },
+        "createdDateTime": "2026-11-01T10:00:00Z",
+        "lastModifiedDateTime": "2026-11-02T10:00:00Z",
+        "startDateTime": {
+          "dateTime": "2026-12-01T00:00:00.0000000",
+          "timeZone": "India Standard Time"
+        },
+        "dueDateTime": {
+          "dateTime": "2026-12-05T00:00:00.0000000",
+          "timeZone": "India Standard Time"
+        },
+        "isReminderOn": true,
+        "reminderDateTime": {
+          "dateTime": "2026-12-05T09:30:00.0000000",
+          "timeZone": "India Standard Time"
+        },
+        "hasAttachments": true,
+        "unknownGraphField": {
+          "nested": [1, 2, 3]
+        }
+      },
+      {
+        "id": "task-completed",
+        "title": "Archive old tax receipts",
+        "status": "completed",
+        "importance": "normal",
+        "body": {
+          "contentType": "text",
+          "content": "SECRET_SYNTHETIC_BODY_MARKER_COMPLETED"
+        },
+        "completedDateTime": {
+          "dateTime": "2026-10-15T18:22:00.0000000",
+          "timeZone": "UTC"
+        }
+      },
+      {
+        "id": "task-minimal",
+        "title": "Bare minimum task"
+      }
+    ],
+    "list-context-home": [
+      {
+        "id": "task-rec-weekly",
+        "title": "Weekly review",
+        "status": "notStarted",
+        "dueDateTime": {
+          "dateTime": "2026-12-21T00:00:00.0000000",
+          "timeZone": "Eastern Standard Time"
+        },
+        "recurrence": {
+          "pattern": {
+            "type": "weekly",
+            "interval": 1,
+            "daysOfWeek": ["monday"],
+            "firstDayOfWeek": "sunday"
+          },
+          "range": {
+            "type": "noEnd",
+            "startDate": "2026-12-21"
+          }
+        }
+      },
+      {
+        "id": "task-rec-monthly-numbered",
+        "title": "Water plants (monthly)",
+        "status": "waitingOnOthers",
+        "recurrence": {
+          "pattern": {
+            "type": "absoluteMonthly",
+            "interval": 2,
+            "dayOfMonth": 15
+          },
+          "range": {
+            "type": "numbered",
+            "startDate": "2026-12-15",
+            "numberOfOccurrences": 6
+          }
+        }
+      },
+      {
+        "id": "task-rec-relative",
+        "title": "Backup NAS",
+        "status": "notStarted",
+        "recurrence": {
+          "pattern": {
+            "type": "relativeMonthly",
+            "interval": 1,
+            "index": "second",
+            "daysOfWeek": ["wednesday"]
+          },
+          "range": {
+            "type": "endDate",
+            "startDate": "2026-12-09",
+            "endDate": "2027-12-09"
+          }
+        }
+      },
+      {
+        "id": "task-rec-future-unknown",
+        "title": "Synthetic future recurrence",
+        "status": "deferred",
+        "recurrence": {
+          "pattern": {
+            "type": "afterCompletionSynthetic",
+            "interval": 10,
+            "vendorHint": "preserve-me"
+          },
+          "range": {
+            "type": "customRangeSynthetic",
+            "startDate": "2026-12-01"
+          },
+          "extraRecRoot": true
+        }
+      }
+    ],
+    "list-empty": [],
+    "list-flagged": [],
+    "list-shared": [
+      {
+        "id": "task-shared-1",
+        "title": "Pick up groceries",
+        "status": "notStarted",
+        "body": {
+          "contentType": "text",
+          "content": "PRIVATE_BODY_MUST_NOT_APPEAR_IN_REPORT"
+        }
+      }
+    ]
+  },
+  "checklistItems": {
+    "task-unicode": [
+      {
+        "id": "chk-1",
+        "displayName": "Download PDF invoice",
+        "isChecked": true,
+        "createdDateTime": "2026-11-01T10:05:00Z",
+        "checkedDateTime": "2026-11-01T10:15:00Z",
+        "extraChecklistField": "abc"
+      },
+      {
+        "id": "chk-2",
+        "displayName": "Schedule bank payment",
+        "isChecked": false,
+        "createdDateTime": "2026-11-01T10:06:00Z"
+      }
+    ],
+    "task-rec-weekly": [
+      {
+        "id": "chk-rec-1",
+        "displayName": "Clear inbox",
+        "isChecked": false
+      }
+    ]
+  },
+  "linkedResources": {
+    "task-unicode": [
+      {
+        "id": "lnk-1",
+        "externalId": "ext-123",
+        "applicationName": "Outlook",
+        "displayName": "Utility Statement Email",
+        "webUrl": "https://example.test/mail/123",
+        "extraLinkField": 42
+      }
+    ]
+  },
+  "attachments": {
+    "task-unicode": [
+      {
+        "@odata.type": "#microsoft.graph.taskFileAttachment",
+        "id": "att-1",
+        "name": "invoice-dec.pdf",
+        "contentType": "application/pdf",
+        "size": 24576,
+        "lastModifiedDateTime": "2026-11-01T10:01:00Z",
+        "extraAttachmentField": "meta-only"
+      }
+    ]
+  }
+}
